@@ -1,6 +1,6 @@
 # PRD: Caderno de Questões e Erros
 
-Versão de 28/11/2026 · Autor: Tiago Amarilha Rodrigues
+Versão de 28/11/2026 · Autor: Tiago Amarilha Rodrigues · Revisado após o grilling em 28/11/2026 (ver seção 11, "Decisões")
 
 > Concurso alvo: **UFMS, edital PROGEP 152/2026, banca FAPEC, prova em 17/01/2027**. Foco principal no **Técnico em TI (319)**, onde está a vaga PCD direta; o **Analista de TI, Desenvolvimento de Software (506)** é a segunda prova, no mesmo dia. O TRF3 saiu do escopo.
 
@@ -40,28 +40,32 @@ O "Caderno de Erros, Níkolas Sousa" (prompt de um usuário leigo, enviado pelo 
 
 ## 3. Escopo e fases
 
-O MVP precisa estar em uso cedo o bastante para render nas semanas antes da prova de 17/01. **Meta proposta: por volta de 14/12/2026, a confirmar no grilling.** Tudo que não ajuda a resolver questões e revisar erros fica para depois.
+O MVP precisa estar em uso cedo o bastante para render nas semanas antes da prova de 17/01. **Meta confirmada: 14/12/2026 (D-10).** Tudo que não ajuda a resolver questões e revisar erros fica para depois.
 
 **Fase 1: MVP**
 
-1. Login e sincronização entre aparelhos.
+1. Login (e-mail e senha) e sincronização entre aparelhos, **sem offline** (D-03, D-04).
 2. Concursos, matérias e tópicos (com importação do edital em JSON).
-3. Banco de questões e importação de questões em JSON.
+3. Banco de questões e importação de questões em JSON, inclusive certo/errado (D-05).
 4. Resolver questões: escolher alternativa, marcar confiança, corrigir, ver explicação.
 5. Registro de erro automático, com origem, correção, "como evitar" e cartão (frente/verso).
 6. Registro rápido de erro de questão externa (prova antiga da FAPEC, Esquadrão Elite), em menos de 30 segundos.
 7. Meus erros: lista com filtros e busca.
 8. Painel: acerto por matéria e tópico, erros por origem, pendências de cartão.
-9. Exportação para o Anki em arquivo, sem duplicar ao reimportar.
-10. API do professor: publicar questões e ler estatísticas com chave de acesso.
+9. Exportação para o Anki em arquivo, sem duplicar ao reimportar: cartões de erro **e cartões das questões resolvidas** (D-09a).
+10. ~~API do professor~~ → fase 2 (D-02). No MVP: importar o lote por arquivo e **"Copiar resultado do lote"** para colar no chat.
 11. Backup e importação em JSON.
+
+**Plano de corte (D-10):** se atrasar, o painel (E7) entra só com acerto por tópico e pendências; evolução semanal e gráfico de origem vão para o começo da fase 2.
 
 **Fase 2: até o início de janeiro**
 
-- AnkiConnect: enviar cartões direto e trazer de volta o desempenho das revisões.
+- AnkiConnect: enviar cartões direto e trazer de volta o desempenho das revisões (D-09d).
+- Cartão de questão **interativo** no Anki (tocar na alternativa), desejo registrado do Tiago (D-09c).
 - Modo simulado cronometrado (manhã de Analista e tarde de Técnico, 4h cada).
-- Servidor MCP para o professor usar o app como ferramenta, sem passar JSON.
+- API do professor e servidor MCP, juntos, para o professor usar o app como ferramenta, sem passar JSON (D-02).
 - Cobertura do edital: tópicos estudados × tópicos do edital, por peso.
+- Offline (fila de respostas), só se voltar a fazer falta (D-03).
 
 **Fase 3: depois da prova**
 
@@ -81,23 +85,23 @@ Cada épico vira um grupo de cards; os critérios de aceite viram a spec de veri
 
 ### E1: Conta e sincronização
 
-- Login com e-mail (link mágico) ou Google, via Supabase Auth.
-- Os mesmos dados no PC, no Mac e no celular; o cabeçalho mostra "sincronizado", "sincronizando" ou "offline".
-- Sem internet, o app abre, mostra o que já foi baixado e guarda as respostas para enviar depois.
-- **Aceite:** responder uma questão no celular e ver a tentativa no PC em até 10 s; responder offline e ver sincronizar ao voltar a conexão.
+- Login com e-mail e senha, via Supabase Auth; cadastro público desligado; sessão persistente (D-04, ADR-0003).
+- Os mesmos dados no PC, no Mac e no celular; o cabeçalho mostra "online" ou "sem conexão".
+- ~~Sem internet, o app abre, mostra o que já foi baixado e guarda as respostas para enviar depois.~~ Sem offline no MVP (D-03, ADR-0002): sem conexão, o app avisa e bloqueia gravações.
+- **Aceite:** responder uma questão no celular e ver a tentativa no PC em até 10 s.
 
 ### E2: Concursos, matérias e tópicos
 
 - Concurso: nome, banca, cargo, data da prova (ex.: UFMS 319, FAPEC, 17/01/2027).
 - Matéria e tópico em árvore; um tópico pode valer para mais de um concurso (Português cai nas duas provas da UFMS).
-- Peso da matéria em cada concurso (nº de questões e pontos). Na UFMS: Específicos 20 questões/40 pontos, Legislação 10/20, Raciocínio Lógico 10/20, Português 15/15, Inglês 5/5; zerar qualquer área elimina.
+- Peso de cada **área** do edital em cada concurso (nº de questões e pontos); cada matéria pertence a uma área (Redes → Conhecimentos Específicos). Na UFMS: Específicos 20 questões/40 pontos, Legislação 10/20, Raciocínio Lógico 10/20, Português 15/15, Inglês 5/5; zerar qualquer área elimina. (Pesos do 506 assumidos iguais aos do 319; confirmar.)
 - Importar o edital em JSON; criar e renomear matérias e tópicos sem duplicar (comparação sem acento e sem maiúsculas).
 - **Aceite:** importar o mesmo edital duas vezes não cria tópicos repetidos.
 
 ### E3: Banco de questões
 
 - Questão: enunciado (Markdown), 2 a 5 alternativas, gabarito, explicação, regra curta (vira o verso do cartão), fonte (professor, prova FAPEC 2024, Esquadrão...), banca, ano, tópico, tags.
-- Tipo: múltipla escolha ou certo/errado.
+- Tipo: múltipla escolha ou certo/errado (alternativas fixas "Certo"/"Errado", atalhos C e E; D-05).
 - Id estável vindo de fora (ex.: `redes1-q07`); importar de novo atualiza, não duplica.
 - **Aceite:** importar o lote de 20 questões de Redes I e ver todas no tópico certo.
 
@@ -111,9 +115,12 @@ Cada épico vira um grupo de cards; os critérios de aceite viram a spec de veri
 
 ### E5: Registro de erro
 
-- Errar, ou acertar com dúvida ou chute, abre o registro já preenchido: matéria, tópico, questão, resposta dada, gabarito.
-- Campos do usuário: origem do erro (obrigatória nos erros; 4 opções da referência), "o que entendi errado" (opcional), regra certa (pré-preenchida com a regra da questão) e "como evitar" (opcional).
-- Status: Ativo (alta), Atenção (média), Superado. Superado automático após 2 acertos com certeza em questões diferentes do mesmo tópico, depois do erro; o usuário pode mudar à mão.
+- Errar, ou acertar com dúvida ou chute, abre o registro já preenchido: matéria, tópico, questão, resposta dada, gabarito. O registro aparece logo abaixo da explicação, sem janela à parte.
+- Campos do usuário: origem do erro (obrigatória nos três casos, D-06; 4 opções da referência, escolhidas com uma tecla ou um toque), "o que entendi errado" (opcional), regra certa (pré-preenchida com a regra da questão) e "como evitar" (opcional).
+- Seguir para a próxima questão sem escolher a origem **não trava**: o registro fica "Não classificado" e aparece como pendência no painel e em Meus erros (D-06b).
+- Status inicial: errou → Ativo; acertou no chute → Ativo; acertou com dúvida → Atenção (D-06).
+- Errar de novo uma questão que já tem registro **reabre o mesmo registro** (volta para Ativo, entra no histórico); não cria outro nem duplica o cartão (D-08).
+- Status: Ativo (alta), Atenção (média), Superado. Superado automático após 2 acertos com certeza em 2 questões diferentes (entre si e da questão do erro) do mesmo tópico, depois do erro (D-07); o usuário pode mudar à mão.
 - Marcar superado nunca apaga o registro.
 - Registro rápido de questão externa: matéria, tópico, fonte, frente do cartão, regra certa, origem.
 - **Aceite:** registrar um erro de prova da FAPEC em menos de 30 s no celular.
@@ -142,6 +149,8 @@ Cada épico vira um grupo de cards; os critérios de aceite viram a spec de veri
 ## 5. Modelo de dados
 
 Postgres no Supabase, todas as tabelas com `user_id` e RLS (cada linha só é vista pelo dono). Ids externos (`ext_id`) permitem reimportar sem duplicar.
+
+> **Atualizado em 28/11/2026:** o modelo implementado está em `supabase/migrations/` e as diferenças em relação à tabela abaixo estão no ADR-0004: entraram `concurso_areas` (peso por área), `lotes` e `concursos.slug`; `cartoes` ganhou `tipo` (erro | questão) e não guarda conteúdo; `api_chaves` e `anki_revisoes` só na fase 2.
 
 | Tabela | Campos principais | Observações |
 | --- | --- | --- |
@@ -190,15 +199,16 @@ O app decide **o que** vira cartão; o Anki decide **quando** revisar. Na fase 1
 
 **Cartão**
 
-- Nasce de todo erro e de todo acerto com dúvida ou chute.
-- Tipo de nota próprio "Concurso" com os campos: Frente, Verso (regra certa), Explicação, Como evitar, Fonte, Link (abre o erro no app).
+- Cartão de erro: nasce de todo erro e de todo acerto com dúvida ou chute.
+- Cartão de questão (D-09a, D-09b): toda questão vira nota no Anki **depois da primeira resposta no app**, inclusive as acertadas. No MVP é simples: enunciado e alternativas na frente; gabarito, explicação e regra no verso (D-09c).
+- Tipos de nota próprios (ADR-0007): "Caderno: Erro" com os campos Frente, Verso (regra certa), Explicação, Como evitar, Fonte, Link (abre o erro no app); e "Caderno: Questão" com Enunciado, Alternativas, Gabarito, Explicação, Regra, Fonte, Link. Instalados uma única vez por um `.apkg` modelo.
 - Baralho `Concursos::<Matéria>::<Tópico>`; tags `concurso::ufms-319`, `origem::confusao`, `fonte::fapec-2024`.
 - GUID estável por cartão: reimportar **atualiza** a nota, nunca duplica.
 
 **Fase 1: arquivo (MVP)**
 
 1. Botão "Exportar para o Anki": só os novos ou alterados desde a última exportação, ou todos.
-2. Formato: começar por texto separado por tab com os cabeçalhos do Anki (`#separator:tab`, `#html:true`, `#guid column`, `#notetype`, `#deck column`, `#tags column`). Se a formatação ou o tipo de nota exigirem, gerar `.apkg` no navegador. Decidir em um spike de 1 dia.
+2. Formato: **texto separado por tab com coluna de GUID** (decidido no spike, ADR-0007), com os cabeçalhos `#separator:tab`, `#html:true`, `#notetype column`, `#deck column`, `#guid column`, `#tags column`. O `.apkg` gerado no navegador foi descartado.
 3. Marca `exportado_em` em cada cartão depois que o arquivo é gerado.
 4. **Aceite:** exportar, importar no Anki, editar a regra no app, exportar de novo e ver a nota atualizada, sem duplicata.
 
@@ -212,7 +222,9 @@ O app decide **o que** vira cartão; o Anki decide **quando** revisar. Na fase 1
 
 ## 8. Integração com o professor
 
-O professor entrega questões como um lote JSON validado pelo mesmo schema do app. No MVP o lote chega por arquivo importado na tela de importação ou por uma API com chave. Na fase 2, um conector MCP remoto dá ao Claude ferramentas diretas, sem arquivo.
+O professor entrega questões como um lote JSON validado pelo mesmo schema do app. No MVP o lote chega **só por arquivo** importado na tela de importação, e o resultado volta pelo botão "Copiar resultado do lote" (D-02, ADR-0005). Na fase 2, a API com chave e um conector MCP remoto dão ao Claude ferramentas diretas, sem arquivo.
+
+> Formato definitivo: `docs/schemas/caderno.lote.v1.schema.json` (gerado do Zod), exemplo em `docs/exemplos/lote-exemplo.json` e instruções para o professor em `docs/exemplos/INSTRUCOES-PROFESSOR.md`. Mudanças em relação ao resumo abaixo: `banca_estilo` virou `banca`, entrou `ano`, `gabarito` é índice base 0 e certo/errado não manda alternativas (ADR-0006).
 
 O chat do Claude não consegue chamar qualquer site pelo terminal (a rede passa por uma lista de permissões). Por isso o arquivo é o caminho garantido no MVP e o conector MCP é o caminho automático.
 
@@ -241,7 +253,7 @@ O chat do Claude não consegue chamar qualquer site pelo terminal (a rede passa 
 }
 ```
 
-**API (Edge Function, `Authorization: Bearer <chave>`)**
+**API (fase 2; Edge Function, `Authorization: Bearer <chave>`)**
 
 | Método e rota | Faz | Observação |
 | --- | --- | --- |
@@ -262,7 +274,7 @@ O chat do Claude não consegue chamar qualquer site pelo terminal (a rede passa 
 | Tema | Requisito |
 | --- | --- |
 | Velocidade | Abrir a próxima questão em menos de 200 ms; primeira carga em menos de 2 s em 4G |
-| Offline | Responder questões e registrar erros sem internet; sincroniza ao voltar |
+| Offline | ~~Responder questões e registrar erros sem internet~~ Fora do MVP (D-03): o app abre rápido (cache do casco) e avisa quando está sem conexão |
 | Celular | Tudo usável com uma mão a partir de 360 px de largura; alvos de toque de 44 px |
 | Acessibilidade | Navegação completa por teclado; contraste AA; alvos grandes (o Tiago tem dificuldade de pinçamento na mão direita) |
 | Segurança | RLS em todas as tabelas; chaves de API só como hash; nenhum segredo no front-end |
@@ -293,23 +305,52 @@ O app é construído pelo agente de desenvolvimento enquanto o Tiago mantém as 
 | Prova | 17/01/2027 | - | **Prova da UFMS** |
 | Fase 3 | a partir de fevereiro | Aulas no app; tempo por questão | - |
 
-**Decisões em aberto (para o grilling)**
+**Decisões em aberto (para o grilling)**: todas fechadas em 28/11/2026, ver seção 11.
 
-- [ ] Data do MVP: 14/12 é viável com o tempo disponível?
-- [ ] Superado automático: 2 acertos com certeza bastam, ou exigir também o cartão maduro no Anki (fase 2)?
-- [ ] Responder questões pelo próprio Anki: vale um tipo de nota com alternativas e trazer a resposta de volta, ou o Anki fica só com os cartões de erro?
-- [ ] Certo/errado entra no MVP ou só múltipla escolha (a FAPEC usa múltipla escolha)?
-- [ ] Login: só Google, só link mágico, ou os dois?
-- [ ] Hospedagem: Vercel ou Netlify?
-- [ ] Repositório público (portfólio) ou privado?
-- [ ] Tempo do Tiago no projeto: quantas horas por semana para revisar sem tirar das 15h30 de estudo?
+- [x] Data do MVP: 14/12 é viável com o tempo disponível? → Sim (D-10).
+- [x] Superado automático: 2 acertos com certeza bastam, ou exigir também o cartão maduro no Anki (fase 2)? → 2 acertos; cartão maduro conta como uma evidência na fase 2 (D-07).
+- [x] Responder questões pelo próprio Anki? → Questões vão para o Anki depois da 1ª resposta no app; resposta não volta no MVP (D-09).
+- [x] Certo/errado entra no MVP? → Sim (D-05).
+- [x] Login? → E-mail e senha (D-04).
+- [x] Hospedagem? → Vercel (D-11).
+- [x] Repositório? → Público (D-12).
+- [x] Tempo do Tiago no projeto? → O necessário; revisão ao fim de cada épico (D-01, D-14).
 
 **Instruções para o agente de desenvolvimento**
 
-1. Ler este PRD inteiro e fazer o grilling com o Tiago, uma pergunta por vez, até fechar as decisões em aberto. Registrar as respostas neste PRD.
+1. ~~Ler este PRD inteiro e fazer o grilling com o Tiago, uma pergunta por vez, até fechar as decisões em aberto. Registrar as respostas neste PRD.~~ Feito em 28/11/2026 (seção 11). Para o agente de implementação: comece por `docs/HANDOFF.md` e `CLAUDE.md`.
 2. Quebrar os épicos E1 a E8 em cards pequenos (meio dia a um dia cada), na ordem: E1, E2, E3, E4, E5, E8, E6, E7.
 3. Para cada card: análise e perguntas de refino, depois `plan.md` e uma spec (SDD) com os critérios de aceite deste PRD transformados em testes.
 4. Trunk-based: commits pequenos na main, CI verde, deploy automático. Nada de branch longa.
 5. Fazer primeiro o spike do formato do Anki (texto com GUID × `.apkg`), porque ele muda o modelo de `cartoes`.
 6. Usar o lote de Redes I (20 questões, que o professor entrega no formato `caderno.lote.v1`) como dado de teste real.
 7. Ao fechar cada épico, mostrar ao Tiago no celular e no PC antes de seguir.
+
+## 11. Decisões
+
+Fechadas no grilling de **28/11/2026** entre o Tiago e o tech lead (Claude). As escolhas de arquitetura estão detalhadas em `docs/adr/`.
+
+| # | Decisão | Detalhe | Onde |
+| --- | --- | --- | --- |
+| D-01 | Tempo do Tiago | O necessário. O agente pergunta só o que não consegue decidir sozinho | HANDOFF |
+| D-02 | API do professor vai para a fase 2, junto com o MCP | MVP: importar o lote por arquivo + botão "Copiar resultado do lote" (texto/JSON para colar no chat) | ADR-0005 |
+| D-03 | MVP **sem offline** | O Tiago sempre tem 5G ou Wi-Fi. PWA continua instalável; sem fila de envio; aviso de "sem conexão" | ADR-0002 |
+| D-04 | Login só por e-mail e senha | Sem cadastro público, sessão persistente; Google e link mágico ficam de fora | ADR-0003 |
+| D-05 | Certo/errado entra no MVP | Alternativas fixas `["Certo","Errado"]`, gabarito por índice, atalhos C e E | ADR-0006 |
+| D-06 | Origem obrigatória em erro, acerto no chute e acerto com dúvida | Status inicial: erro e chute certo → Ativo; acerto com dúvida → Atenção | ADR-0004 |
+| D-06b | "Obrigatória" não trava o fluxo | Seguir sem origem salva como "Não classificado" e vira pendência no painel e em Meus erros | E5 |
+| D-07 | Superado automático | 2 acertos com certeza, em 2 questões diferentes (entre si e da questão do erro) do mesmo tópico, depois do erro. Fase 2: cartão maduro no Anki (intervalo ≥ 21 dias) conta como **uma** das evidências. Ajuste manual continua | ADR-0004 |
+| D-08 | Errar de novo a mesma questão reabre o registro existente | Volta para Ativo, entra no histórico; um cartão só no Anki | ADR-0004 |
+| D-09a | Questões também vão para o Anki | Nota "Caderno: Questão", além dos cartões de erro | ADR-0007 |
+| D-09b | Quando a questão vai para o Anki | Só depois da primeira resposta no app (o app registra confiança e erro no primeiro contato) | ADR-0007 |
+| D-09c | Cartão de questão simples no MVP | **Desejo registrado: cartão interativo depois** (tocar na alternativa) | ADR-0007 |
+| D-09d | Desempenho do Anki volta só na fase 2 | Pelo AnkiConnect, em tabela própria, sem misturar com as tentativas do app | ADR-0007 |
+| D-10 | MVP em **14/12/2026** | Ordem E1 → E2 → E3 → E4 → E5 → E8 → E6 → E7; primeiro corte: painel reduzido | Seção 3 |
+| D-11 | Hospedagem na Vercel | Plano Hobby, deploy a cada push na main | ADR-0008 |
+| D-12 | Repositório público | `AmarilhaTiago/caderno-questoes`; sem segredos e sem questões reais de prova | ADR-0008 |
+| D-13 | Edital: seed com áreas e pesos; tópicos via importação | O Tiago passa o edital ao professor, que gera o JSON `caderno.edital.v1`. Pesos do 506 assumidos iguais aos do 319 (**pendente de confirmação**) | ADR-0006 |
+| D-14 | Autonomia do agente | Commit e push direto na main ao fim de cada card, com tudo verde; o Tiago revisa no celular e no PC ao fim de cada épico, e o agente espera o ok antes do próximo épico | CLAUDE.md |
+| D-15 | Supabase na região São Paulo, plano gratuito | Criado pelo Tiago antes de fechar o E1 | HANDOFF |
+| D-16 | Aparelho do Tiago | Galaxy S23 (Android, Chrome): PWA instala direto; Anki no celular é o AnkiDroid | ADR-0009 |
+
+**Decisões técnicas do tech lead** (não vetadas pelo Tiago): npm; Supabase CLI via `npx`; TanStack Query com recarga ao focar + Realtime em `tentativas`; ids UUID; `slug` em concursos; gabarito oculto só na interface; nomes do domínio em português sem acento; semana de segunda a domingo no fuso America/Campo_Grande; tema claro/escuro seguindo o sistema; frase motivacional fora do MVP; `react-markdown` sem HTML bruto; E2E com Playwright no CI. Detalhes em ADR-0004, ADR-0006 e ADR-0009.
