@@ -7,7 +7,7 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:status": "supabase status",
-    "db:tipos": "supabase gen types typescript --local --schema public > app/src/lib/database.types.ts",
+    "db:tipos": "supabase gen types typescript --local --schema public > app/src/lib/database.types.ts && node app/node_modules/prettier/bin/prettier.cjs --config app/.prettierrc.json --write app/src/lib/database.types.ts",
     "db:lint": "supabase db lint --level warning",
     "db:test": "supabase test db",
     "app:dev": "npm --prefix app run dev",
