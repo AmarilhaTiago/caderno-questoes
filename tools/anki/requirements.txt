@@ -1,0 +1,2 @@
+# Backend oficial do Anki (mesmo motor do app desktop), usado para validar arquivos de exportação.
+anki==26.09.4
