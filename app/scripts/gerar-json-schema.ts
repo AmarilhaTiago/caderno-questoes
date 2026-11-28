@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { format, resolveConfig } from 'prettier'
 import { z } from 'zod'
 import { EDITAL_SCHEMA_ID, editalSchema } from '../src/dominio/formatos/edital'
 import { LOTE_SCHEMA_ID, loteSchema } from '../src/dominio/formatos/lote'
@@ -23,7 +24,7 @@ const alvos = [
   },
 ]
 
-export function gerar(): Map<string, string> {
+export async function gerar(): Promise<Map<string, string>> {
   const saida = new Map<string, string>()
   for (const alvo of alvos) {
     const json = z.toJSONSchema(alvo.schema, { target: 'draft-2020-12', io: 'input' })
@@ -32,14 +33,17 @@ export function gerar(): Map<string, string> {
       title: alvo.titulo,
       ...json,
     }
-    saida.set(resolve(pasta, `${alvo.id}.schema.json`), JSON.stringify(documento, null, 2) + '\n')
+    const caminho = resolve(pasta, `${alvo.id}.schema.json`)
+    // Formata com o Prettier do projeto: o arquivo gerado sai igual ao `npm run format`.
+    const opcoes = (await resolveConfig(caminho)) ?? {}
+    saida.set(caminho, await format(JSON.stringify(documento), { ...opcoes, parser: 'json' }))
   }
   return saida
 }
 
 const verificar = process.argv.includes('--verificar')
 let desatualizados = 0
-for (const [caminho, conteudo] of gerar()) {
+for (const [caminho, conteudo] of await gerar()) {
   if (verificar) {
     const atual = existsSync(caminho) ? readFileSync(caminho, 'utf8').replace(/\r\n/g, '\n') : ''
     if (atual !== conteudo) {
