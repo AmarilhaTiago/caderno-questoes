@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { App } from './App'
 import { criarClienteFalso, sessaoFalsa } from './test/clienteFalso'
@@ -21,7 +21,7 @@ describe('rotas', () => {
     renderizarComSessao(<App />, { rota, clienteFalso: logado() })
 
     expect(await screen.findByRole('heading', { level: 1, name: titulo })).toBeInTheDocument()
-    expect(document.title).toBe(`${titulo} · Caderno`)
+    await waitFor(() => expect(document.title).toBe(`${titulo} · Caderno`))
   })
 
   it('rota inexistente mostra 404 com link para o início', async () => {

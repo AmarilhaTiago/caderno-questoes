@@ -1,10 +1,10 @@
 # HANDOFF: Caderno de Questões e Erros
 
-Atualizado em 28/11/2026, ao fim do E1-02. **Primeiro arquivo para o agente de implementação ler.** Depois dele: `CLAUDE.md` (fluxo obrigatório por card e definição de pronto).
+Atualizado em 28/11/2026, ao fim do E1-03. **Primeiro arquivo para o agente de implementação ler.** Depois dele: `CLAUDE.md` (fluxo obrigatório por card e definição de pronto).
 
 ## Próximo card
 
-**E1-03: Sincronização entre aparelhos** (issue #3). O `plan.md` e a `spec.md` já estão prontos em `docs/specs/E1-03/`: comece no passo 4 do fluxo (testes primeiro), depois de conferir o plan. O E1-02 deixou o `LayoutApp` (onde o hook de sincronização entra), `criarQueryClient()`, `useOnline()` e a `PaginaInicio`; nos testes, `renderizarComSessao` já cria um `QueryClient` isolado.
+**E1-04: Deploy (Supabase produção + Vercel)** (issue #4). **Bloqueado pelas pendências P4 e P5 do Tiago** (projeto Supabase de produção e projeto na Vercel; passo a passo abaixo). Antes de começar, o Tiago revisa o que já existe do E1 no S23 e no PC. Quando P4 e P5 estiverem feitos, faça a análise, o `plan.md` e a `spec.md` do E1-04 (passos 1 a 3 do fluxo) e siga. O E1-03 deixou `useSincronizacaoTentativas()` no `LayoutApp`, a lista "Últimas tentativas" na `PaginaInicio` e a convenção de chaves `['tentativas', ...]` / `['estatisticas', ...]` em `funcionalidades/tentativas/consultas.ts`.
 
 Ordem dos próximos (índice completo em `docs/backlog/README.md`):
 
@@ -12,7 +12,7 @@ Ordem dos próximos (índice completo em `docs/backlog/README.md`):
 | --- | --- | --- | --- |
 | 1 | E1-01 Login por e-mail e senha | #1 | **feito** |
 | 2 | E1-02 Casco do app (rotas, Query, layout, tema, conexão) | #2 | **feito** |
-| 3 | E1-03 Sincronização entre aparelhos | #3 | plan + spec prontos |
+| 3 | E1-03 Sincronização entre aparelhos | #3 | **feito** |
 | 4 | E1-04 Deploy (Supabase produção + Vercel) | #4 | **depende do Tiago** (ver "Pendências") |
 | 5–7 | E2-01 a E2-03 Edital, importação, concursos/matérias/tópicos | #5–#7 | |
 | 8–10 | E3-01 a E3-03 Importar lote e banco de questões | #8–#10 | |
@@ -52,7 +52,7 @@ Todas registradas em `docs/PRD.md`, seção 11 (D-01 a D-16), e nos ADRs `docs/a
 | Backlog do MVP: 30 cards de meio dia a um dia, com issue no GitHub | `docs/backlog/`, issues #1 a #30 | |
 | Plan + spec dos 3 primeiros cards | `docs/specs/E1-01` a `E1-03` | |
 
-Feito: login por e-mail e senha com rota protegida (E1-01) e o casco do app com navegação, tema e indicador de conexão (E1-02). Ainda **não** existe: o conteúdo das telas (importação, resolver etc.), projeto Supabase na nuvem, deploy na Vercel.
+Feito: login por e-mail e senha com rota protegida (E1-01) o casco do app com navegação, tema e indicador de conexão (E1-02) e a sincronização entre aparelhos pelo Realtime (E1-03). Ainda **não** existe: o conteúdo das telas (importação, resolver etc.), projeto Supabase na nuvem, deploy na Vercel.
 
 ## Comandos para rodar e testar
 
@@ -86,6 +86,8 @@ Usuário local: `tiago@caderno.local` / `senha-local-123`.
 - **O config do Supabase é `supabase/config.jsonc`** (CLI 3.x), não `config.toml`. O CLI sugere migrar para o "experimental stack": ignore, não mude sem falar com o Tiago.
 - **Publishable key**: o CLI novo expõe `PUBLISHABLE_KEY` (`sb_publishable_...`) no lugar da anon key; o app usa `VITE_SUPABASE_PUBLISHABLE_KEY`.
 - **Windows**: o `vite preview` do Playwright precisa de `--host 127.0.0.1` (já configurado). Python com acentos: rode com `PYTHONUTF8=1`.
+- **Banco local acumula dados dos E2E** (tentativas na `exemplo-q01`, entre outros). Os testes nunca supõem tabela vazia; `npm run db:reset` limpa quando quiser.
+- **Realtime:** use um tópico de canal único por assinatura (o realtime-js reaproveita o canal com o mesmo tópico, e a remoção é assíncrona).
 - **`database.types.ts`** é formatado pelo Prettier dentro do `npm run db:tipos`; não edite à mão.
 - O gerador de JSON Schema já formata a saída com o Prettier; rode `npm --prefix app run schemas:gerar` depois de mexer nos schemas Zod.
 

@@ -65,10 +65,14 @@ select throws_ok(
 );
 
 -- acertou é calculado pelo banco, ignorando o que o cliente manda
-insert into public.tentativas (questao_id, resposta, acertou, confianca)
-select id, 1, false, 'certeza' from public.questoes where ext_id = 'exemplo-q01';
+-- (confere só a tentativa inserida aqui: o E2E de sincronização deixa outras no banco local)
+with nova as (
+  insert into public.tentativas (questao_id, resposta, acertou, confianca)
+  select id, 1, false, 'certeza' from public.questoes where ext_id = 'exemplo-q01'
+  returning acertou
+)
 select is(
-  (select acertou from public.tentativas t join public.questoes q on q.id = t.questao_id where q.ext_id = 'exemplo-q01'),
+  (select acertou from nova),
   true,
   'acertou = (resposta = gabarito), calculado pelo trigger'
 );

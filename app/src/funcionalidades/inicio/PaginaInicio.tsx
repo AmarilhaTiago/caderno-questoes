@@ -1,4 +1,5 @@
 import { Pagina } from '@/componentes/Pagina'
+import { UltimasTentativas } from '@/funcionalidades/tentativas/UltimasTentativas'
 import { diasAteAProva } from '@/lib/datas'
 
 /** Tela inicial; vira o painel no E7. */
@@ -10,6 +11,7 @@ export function PaginaInicio() {
       <p className="text-lg">
         Faltam <strong>{dias}</strong> dias para a prova da UFMS.
       </p>
+      <UltimasTentativas />
     </Pagina>
   )
 }

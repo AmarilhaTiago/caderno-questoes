@@ -41,3 +41,13 @@ Alterar:
 - O filtro `user_id=eq.<uid>` exige que o canal seja criado depois da sessão existir; o hook espera `sessao` antes de assinar.
 - No CI, o `supabase start` do job `app` (E1-01) não pode excluir `realtime`.
 - Tentativas inseridas no banco local se acumulam entre execuções; o teste nunca assume lista vazia.
+
+## Notas da implementação (28/11/2026)
+
+- **Tópico único por assinatura** (`tentativas:<uid>:<n>`): o realtime-js devolve o canal existente quando o tópico se repete, e o `removeChannel` é assíncrono. Com o tópico fixo, a remontagem do `StrictMode` (o `LayoutApp` monta já com sessão) pegava o canal antigo, já assinado, e o `.on(...)` lançava erro. O duplo `clienteFalso` imita esse comportamento, e o teste `no StrictMode (montar, desmontar, montar) cria um canal novo e assinado` cobre o caso.
+- **Status `SUBSCRIBED` também invalida** `['tentativas']` e `['estatisticas']`: cobre eventos perdidos entre a primeira busca e a assinatura e a cada reconexão do Realtime (complementa a decisão 5).
+- **`data-sincronizacao`** (`desligada` | `conectando` | `ativa`) no elemento raiz do `LayoutApp`: o E2E espera `ativa` antes de o "aparelho A" inserir, para não depender de tempo.
+- **Hora** com `formatarHora()` em `lib/datas.ts` (fuso `America/Campo_Grande`, testada no Vitest). Confiança exibida em português (`dúvida`).
+- **E2E de sincronização** roda nos dois projetos (cada um procura o id que inseriu); verificado que ele falha em 10 s se o ouvinte do Realtime for desligado.
+- **pgTAP:** o teste de `acertou` passou a conferir só a tentativa que ele insere (`with nova as (insert ... returning)`), porque o E2E deixa tentativas na `exemplo-q01` do banco local; antes, rodar o E2E e depois o `db:test` localmente quebrava (no CI os jobs usam bancos separados).
+- **Refetch ao focar:** o teste usa o `criarQueryClient()` real e avança o `Date.now()` além do `staleTime` de 30 s; um segundo teste confirma que não recarrega com dados frescos.
