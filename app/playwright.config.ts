@@ -1,4 +1,10 @@
 import { defineConfig, devices } from '@playwright/test'
+import { loadEnv } from 'vite'
+
+// Local: as variáveis vêm do app/.env.local. No CI, já estão no ambiente (vindas do
+// `supabase status`) e têm prioridade. Os testes em Node (ex.: sincronização) também as leem.
+const variaveis = loadEnv('production', import.meta.dirname, 'VITE_')
+for (const [nome, valor] of Object.entries(variaveis)) process.env[nome] ??= valor
 
 const PORTA = 4173
 

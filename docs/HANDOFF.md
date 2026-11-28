@@ -1,16 +1,16 @@
 # HANDOFF: Caderno de Questões e Erros
 
-Atualizado em 28/11/2026, ao fim da sessão de arquitetura. **Primeiro arquivo para o agente de implementação ler.** Depois dele: `CLAUDE.md` (fluxo obrigatório por card e definição de pronto).
+Atualizado em 28/11/2026, ao fim do E1-01. **Primeiro arquivo para o agente de implementação ler.** Depois dele: `CLAUDE.md` (fluxo obrigatório por card e definição de pronto).
 
 ## Próximo card
 
-**E1-01: Login por e-mail e senha e rota protegida** (issue #1). O `plan.md` e a `spec.md` já estão prontos em `docs/specs/E1-01/`: comece no passo 4 do fluxo (testes primeiro), depois de conferir o plan.
+**E1-02: Casco do app (rotas, TanStack Query, layout, tema, conexão)** (issue #2). O `plan.md` e a `spec.md` já estão prontos em `docs/specs/E1-02/`: comece no passo 4 do fluxo (testes primeiro), depois de conferir o plan. O E1-01 deixou `useSessao()`/`useCliente()`, `RotaProtegida` (rota de layout com `<Outlet />`), o duplo `src/test/clienteFalso.ts` e o ajudante E2E `entrar(page)`.
 
 Ordem dos próximos (índice completo em `docs/backlog/README.md`):
 
 | Ordem | Card | Issue | Situação |
 | --- | --- | --- | --- |
-| 1 | E1-01 Login por e-mail e senha | #1 | plan + spec prontos |
+| 1 | E1-01 Login por e-mail e senha | #1 | **feito** |
 | 2 | E1-02 Casco do app (rotas, Query, layout, tema, conexão) | #2 | plan + spec prontos |
 | 3 | E1-03 Sincronização entre aparelhos | #3 | plan + spec prontos |
 | 4 | E1-04 Deploy (Supabase produção + Vercel) | #4 | **depende do Tiago** (ver "Pendências") |
@@ -52,7 +52,7 @@ Todas registradas em `docs/PRD.md`, seção 11 (D-01 a D-16), e nos ADRs `docs/a
 | Backlog do MVP: 30 cards de meio dia a um dia, com issue no GitHub | `docs/backlog/`, issues #1 a #30 | |
 | Plan + spec dos 3 primeiros cards | `docs/specs/E1-01` a `E1-03` | |
 
-Ainda **não** existe: nenhuma funcionalidade (login, telas, importação etc.), projeto Supabase na nuvem, deploy na Vercel.
+Feito: login por e-mail e senha com rota protegida (E1-01). Ainda **não** existe: as demais telas (casco, importação etc.), projeto Supabase na nuvem, deploy na Vercel.
 
 ## Comandos para rodar e testar
 

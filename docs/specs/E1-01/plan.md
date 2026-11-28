@@ -49,3 +49,17 @@ Alterar:
 
 - `onAuthStateChange` dispara `INITIAL_SESSION`; não chamar `getSession` e o listener de forma que gere dois estados conflitantes: usar o listener como fonte de verdade e `getSession` só para o primeiro valor, ou só o listener.
 - O E2E roda em paralelo nos projetos `desktop` e `celular` com o mesmo usuário: login simultâneo é permitido pelo Supabase; não chamar `signOut({ scope: 'global' })` nos testes (use o padrão `local`), senão um teste derruba o outro.
+
+## Notas da implementação (28/11/2026)
+
+Desvios pequenos do plano, decididos durante a implementação:
+
+- **Cliente preguiçoso.** `lib/supabase.ts` exporta `criarClienteSupabase({ url, chave })` (lança o erro da decisão 5) e `obterSupabase()`, que cria o cliente único na primeira chamada. Assim, importar o `SessaoProvider` nos testes (com o duplo) não exige as variáveis. O `SessaoProvider` usa `cliente ?? obterSupabase()`.
+- **Cliente no contexto.** O valor de `useSessao()` inclui `cliente`, e `useCliente()` o devolve: os hooks dos próximos cards (ex.: E1-03) pegam o cliente dali e recebem o duplo nos testes sem prop extra.
+- **Volta para a rota pedida.** A `TelaEntrar` não navega de forma imperativa: com sessão, ela renderiza `<Navigate to={de ?? '/'} replace />`. Isso cobre "depois de entrar" e "logado em /entrar" sem corrida entre o novo estado e o `navigate`.
+- **`entrar` devolve a mensagem** (`string | null`) já traduzida; a sessão é aplicada pela resposta do `signInWithPassword` e também pelo `onAuthStateChange`.
+- **`sair` usa `signOut({ scope: 'local' })`**: sair num aparelho não derruba os outros (e evita um teste E2E derrubar o outro).
+- **Ajudantes de teste:** `src/test/clienteFalso.ts` (duplo + `sessaoFalsa`) e `src/test/renderizar.tsx` (`renderizarComSessao`, `RotasDeTeste`, `LocalAtual`). O ESLint desliga `react-refresh/only-export-components` em `src/test/**`.
+- **`tsconfig.node.json`** ganhou `DOM` no `lib`, porque os testes E2E usam `document` dentro de `page.evaluate`.
+- **E2E de 360 px** (`alvos de 44 px...`) força o viewport com `setViewportSize`, então roda nos dois projetos sem `skip`.
+- Até o E1-02, qualquer rota protegida (`*`) mostra a tela inicial.

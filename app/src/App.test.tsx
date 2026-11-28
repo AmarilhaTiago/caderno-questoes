@@ -1,11 +1,13 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import { App } from './App'
 import { diasAteAProva } from './lib/datas'
+import { criarClienteFalso, sessaoFalsa } from './test/clienteFalso'
+import { renderizarComSessao } from './test/renderizar'
 
-describe('App (esqueleto)', () => {
-  it('mostra o título e a contagem regressiva', () => {
-    render(<App />)
-    expect(screen.getByRole('heading', { name: 'Caderno de Questões' })).toBeInTheDocument()
+describe('App', () => {
+  it('logado, mostra o título e a contagem regressiva', async () => {
+    renderizarComSessao(<App />, { clienteFalso: criarClienteFalso({ sessao: sessaoFalsa() }) })
+    expect(await screen.findByRole('heading', { name: 'Caderno de Questões' })).toBeInTheDocument()
     expect(screen.getByText(/dias para a prova da UFMS/)).toBeInTheDocument()
   })
 })
