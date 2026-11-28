@@ -1,0 +1,19 @@
+{
+  "name": "caderno-questoes",
+  "private": true,
+  "description": "Caderno de Questões e Erros: raiz do repositório (Supabase CLI e atalhos). O app fica em /app.",
+  "scripts": {
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:status": "supabase status",
+    "db:tipos": "supabase gen types typescript --local --schema public > app/src/lib/database.types.ts",
+    "db:lint": "supabase db lint --level warning",
+    "db:test": "supabase test db",
+    "app:dev": "npm --prefix app run dev",
+    "verificar": "npm --prefix app run typecheck && npm --prefix app run lint && npm --prefix app run format:check && npm --prefix app test && npm --prefix app run schemas:verificar && npm --prefix app run build"
+  },
+  "devDependencies": {
+    "supabase": "^3.4.0"
+  }
+}

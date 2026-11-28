@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+/* Tema escuro por classe no <html>; o padrão segue o sistema (ADR-0009). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
