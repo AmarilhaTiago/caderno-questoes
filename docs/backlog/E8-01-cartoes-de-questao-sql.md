@@ -6,7 +6,7 @@ ordem: 19
 estimativa: meio dia
 depende_de: [E5-01]
 status: a fazer
-issue: 
+issue: 19
 ---
 
 # E8-01: Cartões de questão e controle de alterações (SQL)

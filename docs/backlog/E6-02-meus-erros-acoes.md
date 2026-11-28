@@ -6,7 +6,7 @@ ordem: 26
 estimativa: meio dia
 depende_de: [E6-01]
 status: a fazer
-issue: 
+issue: 26
 ---
 
 # E6-02: Trocar status e origem na lista e detalhe do registro

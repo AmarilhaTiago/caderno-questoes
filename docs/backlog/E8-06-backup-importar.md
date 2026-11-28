@@ -6,7 +6,7 @@ ordem: 24
 estimativa: 1 dia
 depende_de: [E8-05, E2-02]
 status: a fazer
-issue: 
+issue: 24
 ---
 
 # E8-06: Importar backup com prévia

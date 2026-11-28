@@ -6,7 +6,7 @@ ordem: 18
 estimativa: meio dia
 depende_de: [E5-03]
 status: a fazer
-issue: 
+issue: 18
 ---
 
 # E5-04: Registro rápido de questão externa (< 30 s no celular)

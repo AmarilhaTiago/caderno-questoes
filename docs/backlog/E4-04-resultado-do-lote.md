@@ -6,7 +6,7 @@ ordem: 14
 estimativa: meio dia
 depende_de: [E4-03]
 status: a fazer
-issue: 
+issue: 14
 ---
 
 # E4-04: Resultado do lote e "Copiar resultado do lote"

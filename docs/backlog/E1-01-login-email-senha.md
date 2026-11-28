@@ -6,7 +6,7 @@ ordem: 1
 estimativa: 1 dia
 depende_de: []
 status: a fazer
-issue: 
+issue: 1
 ---
 
 # E1-01: Login por e-mail e senha e rota protegida

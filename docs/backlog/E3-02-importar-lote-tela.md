@@ -6,7 +6,7 @@ ordem: 9
 estimativa: meio dia
 depende_de: [E3-01, E2-02]
 status: a fazer
-issue: 
+issue: 9
 ---
 
 # E3-02: Importar lote na tela de importação

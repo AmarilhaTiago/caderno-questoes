@@ -6,7 +6,7 @@ ordem: 2
 estimativa: 1 dia
 depende_de: [E1-01]
 status: a fazer
-issue: 
+issue: 2
 ---
 
 # E1-02: Casco do app: rotas, TanStack Query, layout, tema e indicador de conexão

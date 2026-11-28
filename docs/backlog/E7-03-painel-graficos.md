@@ -6,7 +6,7 @@ ordem: 30
 estimativa: meio dia
 depende_de: [E7-02]
 status: a fazer
-issue: 
+issue: 30
 ---
 
 # E7-03: Gráficos do painel: origem dos erros e evolução semanal

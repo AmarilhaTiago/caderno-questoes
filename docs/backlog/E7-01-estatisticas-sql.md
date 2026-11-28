@@ -6,7 +6,7 @@ ordem: 28
 estimativa: 1 dia
 depende_de: [E5-02]
 status: a fazer
-issue: 
+issue: 28
 ---
 
 # E7-01: Estatísticas no banco (views do painel)

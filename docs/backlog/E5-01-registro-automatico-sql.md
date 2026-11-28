@@ -6,7 +6,7 @@ ordem: 15
 estimativa: 1 dia
 depende_de: [E4-02]
 status: a fazer
-issue: 
+issue: 15
 ---
 
 # E5-01: Registro de erro automático a partir da tentativa (SQL)

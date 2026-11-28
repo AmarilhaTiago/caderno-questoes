@@ -6,7 +6,7 @@ ordem: 10
 estimativa: 1 dia
 depende_de: [E3-02]
 status: a fazer
-issue: 
+issue: 10
 ---
 
 # E3-03: Banco de questões: lista e visualização

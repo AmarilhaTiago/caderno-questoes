@@ -6,7 +6,7 @@ ordem: 29
 estimativa: 1 dia
 depende_de: [E7-01]
 status: a fazer
-issue: 
+issue: 29
 ---
 
 # E7-02: Tela do painel: contagem, acerto por tópico e pendências

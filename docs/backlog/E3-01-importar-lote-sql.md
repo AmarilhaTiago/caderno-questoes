@@ -6,7 +6,7 @@ ordem: 8
 estimativa: 1 dia
 depende_de: [E2-01]
 status: a fazer
-issue: 
+issue: 8
 ---
 
 # E3-01: Função SQL importar_lote idempotente

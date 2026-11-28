@@ -6,7 +6,7 @@ ordem: 20
 estimativa: 1 dia
 depende_de: [E8-01]
 status: a fazer
-issue: 
+issue: 20
 ---
 
 # E8-02: Gerador do TSV do Anki (função pura)

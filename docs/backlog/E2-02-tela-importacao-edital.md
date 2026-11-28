@@ -6,7 +6,7 @@ ordem: 6
 estimativa: 1 dia
 depende_de: [E2-01]
 status: a fazer
-issue: 
+issue: 6
 ---
 
 # E2-02: Tela de importação com prévia (edital)

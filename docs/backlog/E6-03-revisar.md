@@ -6,7 +6,7 @@ ordem: 27
 estimativa: meio dia
 depende_de: [E6-01]
 status: a fazer
-issue: 
+issue: 27
 ---
 
 # E6-03: Revisar com a regra oculta

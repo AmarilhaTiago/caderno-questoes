@@ -6,7 +6,7 @@ ordem: 11
 estimativa: 1 dia
 depende_de: [E3-03]
 status: a fazer
-issue: 
+issue: 11
 ---
 
 # E4-01: Escolher o que resolver: por lote, por tópico, erradas e inéditas

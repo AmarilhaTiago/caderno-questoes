@@ -6,7 +6,7 @@ ordem: 4
 estimativa: meio dia
 depende_de: [E1-03]
 status: a fazer
-issue: 
+issue: 4
 ---
 
 # E1-04: Deploy: Supabase de produção e Vercel

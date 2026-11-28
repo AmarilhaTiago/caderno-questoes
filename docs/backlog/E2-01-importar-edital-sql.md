@@ -6,7 +6,7 @@ ordem: 5
 estimativa: 1 dia
 depende_de: [E1-04]
 status: a fazer
-issue: 
+issue: 5
 ---
 
 # E2-01: Função SQL importar_edital idempotente

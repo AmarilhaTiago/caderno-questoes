@@ -6,7 +6,7 @@ ordem: 25
 estimativa: 1 dia
 depende_de: [E5-03]
 status: a fazer
-issue: 
+issue: 25
 ---
 
 # E6-01: Meus erros: lista agrupada, filtros combináveis e busca

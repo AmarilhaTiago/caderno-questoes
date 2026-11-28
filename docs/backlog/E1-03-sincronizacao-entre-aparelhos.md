@@ -6,7 +6,7 @@ ordem: 3
 estimativa: meio dia
 depende_de: [E1-02]
 status: a fazer
-issue: 
+issue: 3
 ---
 
 # E1-03: Sincronização entre aparelhos em até 10 s

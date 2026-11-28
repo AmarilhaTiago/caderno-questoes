@@ -6,7 +6,7 @@ ordem: 7
 estimativa: 1 dia
 depende_de: [E2-02]
 status: a fazer
-issue: 
+issue: 7
 ---
 
 # E2-03: Tela de concursos, matérias e tópicos

@@ -6,7 +6,7 @@ ordem: 13
 estimativa: meio dia
 depende_de: [E4-02]
 status: a fazer
-issue: 
+issue: 13
 ---
 
 # E4-03: Atalhos de teclado e E2E de 20 questões só pelo teclado

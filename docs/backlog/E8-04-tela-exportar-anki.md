@@ -6,7 +6,7 @@ ordem: 22
 estimativa: 1 dia
 depende_de: [E8-03]
 status: a fazer
-issue: 
+issue: 22
 ---
 
 # E8-04: Tela Exportar para o Anki

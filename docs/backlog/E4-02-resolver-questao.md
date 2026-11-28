@@ -6,7 +6,7 @@ ordem: 12
 estimativa: 1 dia
 depende_de: [E4-01]
 status: a fazer
-issue: 
+issue: 12
 ---
 
 # E4-02: Resolver uma questão: alternativa, confiança, corrigir

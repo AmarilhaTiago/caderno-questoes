@@ -6,7 +6,7 @@ ordem: 17
 estimativa: 1 dia
 depende_de: [E5-01, E4-03]
 status: a fazer
-issue: 
+issue: 17
 ---
 
 # E5-03: Painel de registro de erro abaixo da explicação

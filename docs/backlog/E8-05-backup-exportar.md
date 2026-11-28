@@ -6,7 +6,7 @@ ordem: 23
 estimativa: meio dia
 depende_de: [E8-04]
 status: a fazer
-issue: 
+issue: 23
 ---
 
 # E8-05: Backup JSON completo (exportar)

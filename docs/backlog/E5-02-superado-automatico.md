@@ -6,7 +6,7 @@ ordem: 16
 estimativa: meio dia
 depende_de: [E5-01]
 status: a fazer
-issue: 
+issue: 16
 ---
 
 # E5-02: Superado automático por evidência

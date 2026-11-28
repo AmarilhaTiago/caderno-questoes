@@ -6,7 +6,7 @@ ordem: 21
 estimativa: meio dia
 depende_de: [E8-02]
 status: a fazer
-issue: 
+issue: 21
 ---
 
 # E8-03: Modelo .apkg com os tipos de nota finais
