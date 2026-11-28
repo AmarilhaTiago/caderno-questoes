@@ -1,0 +1,67 @@
+{
+  "schema": "caderno.lote.v1",
+  "lote": {
+    "id": "exemplo-aula1",
+    "titulo": "Exemplo: Modelo OSI e domínios",
+    "data": "2026-11-28"
+  },
+  "topicos": [
+    {
+      "ext_id": "redes",
+      "materia": "Redes de Computadores",
+      "nome": "Fundamentos de Redes",
+      "concursos": ["ufms-319", "ufms-506"]
+    },
+    {
+      "ext_id": "redes.osi",
+      "materia": "Redes de Computadores",
+      "nome": "Modelo OSI",
+      "parent": "redes",
+      "concursos": ["ufms-319", "ufms-506"]
+    }
+  ],
+  "questoes": [
+    {
+      "ext_id": "exemplo-q01",
+      "topico": "redes.osi",
+      "tipo": "multipla",
+      "enunciado_md": "Uma rede usa um único **hub** de 8 portas, com um computador em cada porta. Quantos domínios de colisão e de broadcast existem?",
+      "alternativas": [
+        "8 domínios de colisão e 1 de broadcast",
+        "1 domínio de colisão e 1 de broadcast",
+        "8 domínios de colisão e 8 de broadcast",
+        "1 domínio de colisão e 8 de broadcast"
+      ],
+      "gabarito": 1,
+      "explicacao_md": "O hub trabalha na camada física e repete o sinal para todas as portas: tudo é um único domínio de colisão e um único domínio de broadcast.",
+      "regra": "Hub: 1 colisão, 1 broadcast. Switch: N colisão, 1 broadcast. Roteador: separa broadcast.",
+      "fonte": "professor",
+      "banca": "FAPEC",
+      "tags": ["dominios", "hub"]
+    },
+    {
+      "ext_id": "exemplo-q02",
+      "topico": "redes.osi",
+      "tipo": "multipla",
+      "enunciado_md": "Em qual camada do modelo OSI atua o **roteador**?",
+      "alternativas": ["Física", "Enlace", "Rede", "Transporte", "Aplicação"],
+      "gabarito": 2,
+      "explicacao_md": "O roteador encaminha pacotes com base no endereço IP, que é da camada 3 (rede).",
+      "regra": "Roteador = camada 3 (rede); switch = camada 2 (enlace); hub = camada 1 (física).",
+      "fonte": "professor",
+      "banca": "FAPEC",
+      "tags": ["camadas"]
+    },
+    {
+      "ext_id": "exemplo-q03",
+      "topico": "redes.osi",
+      "tipo": "certo_errado",
+      "enunciado_md": "O switch separa domínios de broadcast por padrão, sem VLANs.",
+      "gabarito": 1,
+      "explicacao_md": "Sem VLANs, todas as portas de um switch estão no mesmo domínio de broadcast; ele separa apenas domínios de colisão.",
+      "regra": "Switch sem VLAN: 1 domínio de broadcast.",
+      "fonte": "professor",
+      "tags": ["dominios", "switch"]
+    }
+  ]
+}
