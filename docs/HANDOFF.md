@@ -1,17 +1,17 @@
 # HANDOFF: Caderno de Questões e Erros
 
-Atualizado em 28/11/2026, ao fim do E1-01. **Primeiro arquivo para o agente de implementação ler.** Depois dele: `CLAUDE.md` (fluxo obrigatório por card e definição de pronto).
+Atualizado em 28/11/2026, ao fim do E1-02. **Primeiro arquivo para o agente de implementação ler.** Depois dele: `CLAUDE.md` (fluxo obrigatório por card e definição de pronto).
 
 ## Próximo card
 
-**E1-02: Casco do app (rotas, TanStack Query, layout, tema, conexão)** (issue #2). O `plan.md` e a `spec.md` já estão prontos em `docs/specs/E1-02/`: comece no passo 4 do fluxo (testes primeiro), depois de conferir o plan. O E1-01 deixou `useSessao()`/`useCliente()`, `RotaProtegida` (rota de layout com `<Outlet />`), o duplo `src/test/clienteFalso.ts` e o ajudante E2E `entrar(page)`.
+**E1-03: Sincronização entre aparelhos** (issue #3). O `plan.md` e a `spec.md` já estão prontos em `docs/specs/E1-03/`: comece no passo 4 do fluxo (testes primeiro), depois de conferir o plan. O E1-02 deixou o `LayoutApp` (onde o hook de sincronização entra), `criarQueryClient()`, `useOnline()` e a `PaginaInicio`; nos testes, `renderizarComSessao` já cria um `QueryClient` isolado.
 
 Ordem dos próximos (índice completo em `docs/backlog/README.md`):
 
 | Ordem | Card | Issue | Situação |
 | --- | --- | --- | --- |
 | 1 | E1-01 Login por e-mail e senha | #1 | **feito** |
-| 2 | E1-02 Casco do app (rotas, Query, layout, tema, conexão) | #2 | plan + spec prontos |
+| 2 | E1-02 Casco do app (rotas, Query, layout, tema, conexão) | #2 | **feito** |
 | 3 | E1-03 Sincronização entre aparelhos | #3 | plan + spec prontos |
 | 4 | E1-04 Deploy (Supabase produção + Vercel) | #4 | **depende do Tiago** (ver "Pendências") |
 | 5–7 | E2-01 a E2-03 Edital, importação, concursos/matérias/tópicos | #5–#7 | |
@@ -52,7 +52,7 @@ Todas registradas em `docs/PRD.md`, seção 11 (D-01 a D-16), e nos ADRs `docs/a
 | Backlog do MVP: 30 cards de meio dia a um dia, com issue no GitHub | `docs/backlog/`, issues #1 a #30 | |
 | Plan + spec dos 3 primeiros cards | `docs/specs/E1-01` a `E1-03` | |
 
-Feito: login por e-mail e senha com rota protegida (E1-01). Ainda **não** existe: as demais telas (casco, importação etc.), projeto Supabase na nuvem, deploy na Vercel.
+Feito: login por e-mail e senha com rota protegida (E1-01) e o casco do app com navegação, tema e indicador de conexão (E1-02). Ainda **não** existe: o conteúdo das telas (importação, resolver etc.), projeto Supabase na nuvem, deploy na Vercel.
 
 ## Comandos para rodar e testar
 

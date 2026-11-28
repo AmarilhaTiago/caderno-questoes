@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { TelaCarregando } from '@/componentes/TelaCarregando'
+import { useTituloDaPagina } from '@/componentes/useTituloDaPagina'
 import type { EstadoRedirecionamento } from './RotaProtegida'
 import { useSessao } from './useSessao'
 
@@ -14,6 +15,7 @@ export function TelaEntrar() {
   const [senha, setSenha] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [erro, setErro] = useState<string | null>(null)
+  useTituloDaPagina('Entrar')
 
   if (carregando) return <TelaCarregando />
   if (sessao) {

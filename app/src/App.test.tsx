@@ -5,9 +5,9 @@ import { criarClienteFalso, sessaoFalsa } from './test/clienteFalso'
 import { renderizarComSessao } from './test/renderizar'
 
 describe('App', () => {
-  it('logado, mostra o título e a contagem regressiva', async () => {
+  it('logado, a tela inicial mostra o título e a contagem regressiva', async () => {
     renderizarComSessao(<App />, { clienteFalso: criarClienteFalso({ sessao: sessaoFalsa() }) })
-    expect(await screen.findByRole('heading', { name: 'Caderno de Questões' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Início' })).toBeInTheDocument()
     expect(screen.getByText(/dias para a prova da UFMS/)).toBeInTheDocument()
   })
 })

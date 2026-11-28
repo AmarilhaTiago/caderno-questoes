@@ -5,7 +5,7 @@ epico: E1: Conta e sincronização
 ordem: 2
 estimativa: 1 dia
 depende_de: [E1-01]
-status: a fazer
+status: feito
 issue: 2
 ---
 

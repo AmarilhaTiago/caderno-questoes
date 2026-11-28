@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { USUARIO_SEED, entrar } from './ajudantes'
+import { USUARIO_SEED, entrar, sair } from './ajudantes'
 
 test('entra com e-mail e senha e vê a tela inicial', async ({ page }) => {
   await entrar(page)
-  await expect(page.getByRole('heading', { name: 'Caderno de Questões' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Início' })).toBeVisible()
   await expect(page.getByText(/dias para a prova da UFMS/)).toBeVisible()
   await expect(page).toHaveURL(/\/$/)
 })
@@ -16,13 +16,13 @@ test('senha errada mostra mensagem e não entra', async ({ page }) => {
 
   await expect(page.getByRole('alert')).toHaveText('E-mail ou senha incorretos.')
   await expect(page).toHaveURL(/\/entrar$/)
-  await expect(page.getByRole('button', { name: 'Sair' })).toHaveCount(0)
+  await expect(page.getByRole('banner')).toHaveCount(0)
 })
 
 test('continua logado depois de recarregar', async ({ page }) => {
   await entrar(page)
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Sair' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Início' })).toBeVisible()
   await expect(page).toHaveURL(/\/$/)
 })
 
@@ -34,7 +34,7 @@ test('sem login a tela inicial redireciona para /entrar', async ({ page }) => {
 
 test('sair encerra a sessão', async ({ page }) => {
   await entrar(page)
-  await page.getByRole('button', { name: 'Sair' }).click()
+  await sair(page)
   await expect(page).toHaveURL(/\/entrar$/)
 
   await page.reload()
@@ -54,7 +54,7 @@ test('entra usando só o teclado', async ({ page }) => {
   await page.keyboard.type(USUARIO_SEED.senha)
   await page.keyboard.press('Enter')
 
-  await expect(page.getByRole('button', { name: 'Sair' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Início' })).toBeVisible()
 })
 
 test('alvos de 44 px e sem rolagem horizontal em 360 px', async ({ page }) => {

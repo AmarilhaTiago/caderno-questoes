@@ -48,3 +48,14 @@ Alterar:
 
 - O script inline do tema no `index.html` precisa ser pequeno e não quebrar com `localStorage` indisponível (try/catch).
 - `position: fixed` da barra inferior: reservar espaço no fim do conteúdo (`padding-bottom`) e respeitar `env(safe-area-inset-bottom)` no Android com gestos.
+
+## Notas da implementação (28/11/2026)
+
+- **Moldura das telas:** `componentes/Pagina.tsx` (`<h1>` + `useTituloDaPagina`) evita repetir o título em cada placeholder. A `TelaEntrar` também define o título da aba ("Entrar · Caderno").
+- **Tema:** `tema.ts` guarda a preferência só no `localStorage` (sem cópia em memória, a não ser quando o aparelho não deixa gravar) e funciona como armazém do `useSyncExternalStore`, então o botão do cabeçalho e o seletor de Configurações ficam sempre em sincronia. Com "Seguir o sistema", a troca do tema do sistema é aplicada na hora (`matchMedia` `change`).
+- **Navegação:** `NavegacaoPrincipal` renderiza as duas barras (`aria-label` "Navegação lateral" e "Navegação inferior"); o CSS mostra uma delas. O "Sair" da lateral e o de `/mais` chamam `useSessao().sair`.
+- **Rotas:** `RotaProtegida` → `LayoutApp` → páginas; `*` dentro do layout é a 404 (só para quem está logado; sem sessão, qualquer rota vai para `/entrar`).
+- **Testes:** o setup do Vitest limpa `localStorage`, a classe do `<html>`, o título e os mocks depois de cada teste (protegido para os testes no ambiente node). `src/test/conexao.ts` simula `online`/`offline`. Os E2E de 360 px e 1280 px forçam o viewport com `setViewportSize` e rodam nos dois projetos, sem `skip`.
+- **Tema sem piscar (E2E):** o teste bloqueia todo o JS (`page.route('**/*.js', abort)`) e recarrega: se o `<html>` tem `dark`, só o script inline pode ter aplicado. O arquivo usa `serviceWorkers: 'block'` para o service worker não servir o JS do cache.
+- **E2E do E1-01 ajustados:** `entrar(page)` espera o cabeçalho (`banner`); `sair(page)` usa a lateral no PC e `/mais` no celular.
+- **Pendência menor:** o bundle passou de 500 kB (513 kB, 149 kB gzip) e o Vite avisa. Dividir por rota (`lazy`) quando as telas pesadas chegarem (E4/E7).
