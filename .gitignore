@@ -1,0 +1,37 @@
+# Dependências e builds
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.tsbuildinfo
+
+# Testes
+playwright-report/
+test-results/
+blob-report/
+
+# Segredos: nunca versionar (use os .env.example)
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/functions/.env
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# Python (tools/anki)
+.venv/
+__pycache__/
+tools/anki/saida/
+
+# Editor e SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code: configurações locais de cada máquina
+.claude/settings.local.json
